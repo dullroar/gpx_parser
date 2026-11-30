@@ -76,7 +76,7 @@ the CLI tests and context checks as a normal container user, then removes the
 temporary image. To run the CLI tests directly on the host, use
 `python3 -m unittest discover -s tests -v` with Python 3.11 or later.
 
-To run the [migration plan](plans/ralphify/plan.md) with
+To run the [migration plan](plans/archive/ralphify/plan.md) with
 [ralph-looper](https://github.com/dullroar/ralph-looper), run this command from
 the repository with Ralph Looper and Codex on your path.
 
