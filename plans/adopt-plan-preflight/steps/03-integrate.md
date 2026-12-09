@@ -26,4 +26,6 @@ evidence: ""
 
 ## Resume notes
 
-(none)
+- Added the preflight step to the `controls` job in `context.yml`. No new action, so no new pin.
+- Added `docs/plan-preflight.md` and linked it in `docs/README.md`.
+- The index refresh changed no files and no line endings.
