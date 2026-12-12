@@ -8,6 +8,12 @@ A small command-line summarizer for GPX route and track files; gpx_parser.py con
 - Start work on a branch. Do not commit directly to the base branch, `master`.
 - Write documents in Simplified Technical English. Use short sentences, active voice, and consistent terms.
 
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
 ## Load context in this order
 
 1. Read this file.
@@ -40,6 +46,13 @@ Do not duplicate a fact across layers. Correct its canonical source.
 - Run each plan and its steps in their assigned Git worktrees and branches. Parallel steps must have no dependency between them and no overlapping `touches`. If independence is uncertain, run the steps in sequence. After parallel steps merge, run the spec's combined validation.
 - A step is done only with recorded evidence. Report unavailable verification and record unfinished work in the step's resume notes.
 - Record rule retirements, documentation corrections, and tolerated violations as distinct outcomes. See the [spec template](plans/for-each-plan/spec.md).
+
+## Test maintenance
+
+- Load and validate shared metadata once per relevant snapshot or isolated process. Keep parser validation cases with distinct inputs separate. If a longer-lived cache is needed, test refresh, isolation, missing inputs and tampering.
+- Give each test its own mutable temporary files and directories. Preserve separate external CLI cases and their observable boundaries.
+- Before adding an assertion, find its current owner. Retire one only when a retained assertion covers the same invariant and boundary. Update the links or map from every affected requirement and gate.
+- Run `bash scripts/test_docker.sh` for the full local test and context gate. Run `python3 scripts/plan_preflight.py --all` and the applicable secret guard commands for workflow parity. Record the exact candidate commit and any local changes. Check every required hosted job on that exact candidate. Treat skipped, missing, stale, neutral and failed checks as distinct from success. Explain each skip. Do not claim the gate passed without required successful evidence.
 
 ## Validation
 

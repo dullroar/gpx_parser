@@ -87,3 +87,7 @@ ralph-looper --repo . --plan ralphify --agent codex
 ## Sample Dataset
 
 The included GPX files are 30 day-segments of a long route through southern Colorado, labeled with a `TD##:S#:D#` naming convention (Trail Day : Segment : Day). The route runs roughly from Grape Creek near Salida south to Cumbres Pass, covering terrain in the San Juan Mountains and Rio Grande National Forest.
+
+## Acknowledgment
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
