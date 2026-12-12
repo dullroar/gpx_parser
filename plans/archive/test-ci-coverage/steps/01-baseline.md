@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Exact base 471b669. 35 stable native unittest IDs, three native and three stock Docker full gates, CLI count and microbenchmark, GitHub push 49006088229 checks check and controls and ruleset 27270361. See records/baseline.md."
 ---
 
 # Measure the complete current gate
