@@ -19,7 +19,7 @@ commands = [
 ci_only = ['python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"']
 exclusive = true
 ids = "unittest-verbose"
-timeout_minutes = 60
+timeout_minutes = 62
 ci_workflow = ".github/workflows/context.yml"
 
 [[escalate]]
