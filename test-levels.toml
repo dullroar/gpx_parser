@@ -1,0 +1,51 @@
+schema_version = 1
+
+# Fast host-side check. It needs no Docker. It skips the image build and the
+# check_context.py call of the image command.
+[levels.regression]
+commands = ["python3 -m unittest discover -s tests"]
+timeout_minutes = 10
+
+# The hosted workflow, run as one level. The Docker build and run use the
+# daemon of the host, so only one such check runs at a time.
+[levels.full]
+commands = [
+  "python3 scripts/check_context.py",
+  "python3 scripts/plan_preflight.py --all",
+  "python3 scripts/secret_guard.py --tracked",
+  "bash scripts/test_docker.sh",
+]
+# This command needs the base and head SHA of a pull request. It runs only in hosted CI.
+ci_only = ['python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"']
+exclusive = true
+ids = "unittest-verbose"
+timeout_minutes = 62
+ci_workflow = ".github/workflows/context.yml"
+
+[[escalate]]
+reason = "Shared test fixtures change the input of more than one test."
+paths = ["tests/fixtures/"]
+level = "full"
+compare_ids = true
+
+[[escalate]]
+reason = "Test discovery and the image command decide which tests run."
+paths = ["Dockerfile", "scripts/test_docker.sh"]
+level = "full"
+compare_ids = true
+
+[[escalate]]
+reason = "These files decide what the test image contains."
+paths = [".dockerignore", "requirements.txt", "Dockerfile"]
+level = "full"
+
+[[escalate]]
+reason = "Security controls and their pin must keep passing the full checks."
+paths = [
+  "controls.toml",
+  "scripts/controls-requirements.txt",
+  "scripts/check_context.py",
+  "scripts/secret_guard.py",
+  ".github/workflows/context.yml",
+]
+level = "full"
