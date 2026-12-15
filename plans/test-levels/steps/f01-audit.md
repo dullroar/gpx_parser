@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -9,9 +9,9 @@ touches:
 lane: none
 requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -q '^ci-command: ' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && (grep -q '^result: pass$' plans/test-levels/records/audit.md || grep -q '^report-split: yes$' plans/test-levels/records/audit.md) && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:27:16Z"
+evidence: gate passed 2026-12-15 at tree 94fc732af5ec (driver-verified)
 ---
 
 # Audit the base state and the test IDs
@@ -45,4 +45,9 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Revision audited: `bbf6137` (after the index regeneration commit).
+- Ran `python3 scripts/build_indexes.py`; it changed `plans/AGENTS.md`; committed.
+- Ran the audit tool with `--ids unittest-verbose` and `bash scripts/test_docker.sh`: pass, 35 IDs in all three runs, same hash, `report-split: no`.
+- Ran `python3 -m unittest discover -s tests` on the host: 35 tests OK, 4.9 s.
+- Skipped: direct `docker` call (refused by allowlist; not needed). The audit scratch directory is outside the worktree.
+- Gate: passed.
