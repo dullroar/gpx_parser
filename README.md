@@ -14,7 +14,7 @@ A command-line tool that batch-processes GPX files and summarizes each route's k
 
 ## Requirements
 
-- Python 3.x
+- Python 3.6 or later for the parser. Use Python 3.11 or later for the tests.
 
 ## Usage
 
@@ -28,11 +28,18 @@ python gpx_parser.py file1.gpx file2.gpx file3.gpx
 python gpx_parser.py /path/to/gpx/folder
 ```
 
-Output is written to `gpx_summary.csv` in the current working directory.
+If the first argument is a directory, the parser checks only that directory.
+It ignores later arguments and does not search subdirectories.
+
+If at least one file yields a row, the parser replaces `gpx_summary.csv` in
+the current working directory. If no file yields a row, it leaves any previous
+CSV in place. Check the message before you use an existing CSV.
 
 ## Output Format
 
-The CSV contains one row per GPX file with the following columns:
+Each file that parses successfully and has points contributes one row.
+The parser uses the first track if one exists. Otherwise it uses the first
+route. It skips files with no points in the selected track or route.
 
 | Column | Description | Units |
 |---|---|---|
@@ -76,13 +83,8 @@ the CLI tests and context checks as a normal container user, then removes the
 temporary image. To run the CLI tests directly on the host, use
 `python3 -m unittest discover -s tests -v` with Python 3.11 or later.
 
-To run the [migration plan](plans/archive/ralphify/plan.md) with
-[ralph-looper](https://github.com/dullroar/ralph-looper), run this command from
-the repository with Ralph Looper and Codex on your path.
-
-```bash
-ralph-looper --repo . --plan ralphify --agent codex
-```
+The [migration plan](plans/archive/ralphify/plan.md) is archived.
+See the [plan index](plans/AGENTS.md) for active work.
 
 ## Sample Dataset
 
